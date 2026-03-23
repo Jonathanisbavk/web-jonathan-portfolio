@@ -1,0 +1,114 @@
+.journey__header {
+  text-align: center;
+  margin-bottom: var(--space-12);
+}
+
+.journey__label {
+  display: inline-block;
+  font-size: var(--text-label-lg);
+  font-weight: 600;
+  color: var(--color-tertiary);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-3);
+}
+
+.journey__title {
+  font-family: var(--font-display);
+  font-size: var(--text-display-md);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.journey__timeline {
+  max-width: 700px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.journey__item {
+  display: flex;
+  gap: var(--space-6);
+}
+
+.journey__item-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 24px;
+}
+
+.journey__item-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.journey__item-dot--primary {
+  background: var(--color-primary);
+  box-shadow: 0 0 16px rgba(168, 164, 255, 0.4);
+}
+.journey__item-dot--secondary {
+  background: var(--color-secondary);
+  box-shadow: 0 0 16px rgba(0, 210, 253, 0.4);
+}
+.journey__item-dot--tertiary {
+  background: var(--color-tertiary);
+  box-shadow: 0 0 16px rgba(255, 132, 129, 0.4);
+}
+
+.journey__item-line {
+  width: 2px;
+  flex: 1;
+  background: linear-gradient(180deg, var(--color-outline-variant), transparent);
+  margin-top: var(--space-2);
+}
+
+.journey__item-content {
+  padding-bottom: var(--space-10);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.journey__item-period {
+  font-size: var(--text-label-md);
+  font-weight: 600;
+  color: var(--color-on-surface-variant);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.journey__item-role {
+  font-family: var(--font-display);
+  font-size: var(--text-headline-sm);
+  font-weight: 700;
+}
+
+.journey__item-company {
+  font-size: var(--text-body-md);
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+.journey__item-desc {
+  font-size: var(--text-body-md);
+  color: var(--color-on-surface-variant);
+  line-height: 1.7;
+  margin-top: var(--space-1);
+}
+
+@media (max-width: 768px) {
+  .journey__item {
+    gap: var(--space-4);
+  }
+
+  .journey__item-content {
+    padding-bottom: var(--space-8);
+  }
+}
