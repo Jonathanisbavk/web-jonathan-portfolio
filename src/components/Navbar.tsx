@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, type MouseEvent } from 'react';
 import { socials } from '../data/contact';
 import { showEvents } from '../data/events';
 import WhatsAppButton from './WhatsAppButton';
@@ -10,6 +10,7 @@ const navLinks = [
   { label: 'Servicios', href: '#services' },
   { label: 'Sobre mí', href: '#intro' },
   ...(showEvents ? [{ label: 'Eventos', href: '#events' }] : []),
+  { label: 'Blog', href: '/blog' },
   { label: 'Contacto', href: '#contact' },
 ];
 
@@ -36,7 +37,9 @@ export default function Navbar() {
     return () => document.removeEventListener('keydown', onKey);
   }, [open]);
 
-  const go = (href: string) => {
+  const go = (e: MouseEvent, href: string) => {
+    if (!href.startsWith('#')) return; // página aparte (Blog): enlace normal
+    e.preventDefault();
     setOpen(false);
     document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -58,7 +61,7 @@ export default function Navbar() {
               <a
                 href={link.href}
                 className="navbar__link"
-                onClick={(e) => { e.preventDefault(); go(link.href); }}
+                onClick={(e) => go(e, link.href)}
               >
                 <span className="navbar__link-index" aria-hidden="true">0{i + 1}</span>
                 {link.label}
@@ -85,7 +88,7 @@ export default function Navbar() {
         <ul className="navbar__overlay-links">
           {navLinks.map((link, i) => (
             <li key={link.href}>
-              <a href={link.href} onClick={(e) => { e.preventDefault(); go(link.href); }}>
+              <a href={link.href} onClick={(e) => go(e, link.href)}>
                 <span aria-hidden="true">0{i + 1}</span>
                 {link.label}
               </a>

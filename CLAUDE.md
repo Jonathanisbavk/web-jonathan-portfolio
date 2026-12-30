@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Single-page personal portfolio for Jonathan Gutierrez (Arequipa, Perú). React 19 + TypeScript + Vite, deployed on Vercel (`.vercel/project.json`, gitignored). UI copy is in Spanish; code identifiers are English, comments are mixed Spanish/English. No backend, no router, no test suite — a static marketing site.
+Single-page personal portfolio for Jonathan Gutierrez (Arequipa, Perú). React 19 + TypeScript + Vite, deployed on Vercel (`.vercel/project.json`, gitignored). UI copy is in Spanish; code identifiers are English, comments are mixed Spanish/English. No backend, no client router, no test suite — a static marketing site plus a Markdown blog at `/blog`, all prerendered to HTML at build time.
 
 `README.md` is the untouched Vite starter template. It documents nothing about this project; don't treat it as a source of truth.
 
@@ -12,7 +12,7 @@ Single-page personal portfolio for Jonathan Gutierrez (Arequipa, Perú). React 1
 
 ```bash
 npm run dev      # Vite dev server (HMR) on :5173
-npm run build    # tsc -b (typecheck) then vite build → dist/
+npm run build    # tsc -b, vite build, SSR build, then scripts/prerender.mjs → dist/
 npm run lint     # ESLint over the repo
 npm run preview  # serve the production build locally
 ```
@@ -21,7 +21,7 @@ No test runner is configured. `npm run build` is the gate that must pass — `ts
 
 ## Architecture
 
-`App.tsx` composes the page as a fixed vertical stack of sections inside `<main>` (Hero → FeaturedWorks → Weddings → WhyWeb → ExpertiseStack → Testimonials → Statement → Journey → Events → Contact), plus always-on chrome outside it: `Loading` (the intro, once per session), `CustomCursor`, `ScrollProgress`, `Navbar`, `Hud` (desktop only), `Footer`, `WhatsAppBar` (mobile only, hidden while Hero or Contact is on screen).
+`App.tsx` composes the page as a fixed vertical stack of sections inside `<main>` (Hero → FeaturedWorks → Weddings → WhyWeb → ExpertiseStack → Testimonials → Statement → Journey → Events → LatestPosts → Contact), plus always-on chrome outside it: `Loading` (the intro, once per session), `CustomCursor`, `ScrollProgress`, `Navbar`, `Hud` (desktop only), `Footer`, `WhatsAppBar` (mobile only, hidden while Hero or Contact is on screen).
 
 **The site has one goal: get visitors to write on WhatsApp.** Copy speaks to small-business owners, not developers. Every CTA goes through `WhatsAppButton` or a `buildWhatsappUrl()` link with a prefilled message naming the section or project.
 
@@ -40,6 +40,7 @@ No test runner is configured. `npm run build` is the gate that must pass — `ts
 | Journey | `about` | — (not in nav) |
 | Events | `events` | Eventos |
 | Testimonials | `testimonials` | — (not in nav) |
+| LatestPosts | `blog` | — (nav "Blog" goes to `/blog`) |
 | Contact | `contact` | Contacto |
 
 ### Where content lives
@@ -51,6 +52,14 @@ Three content types are extracted into `src/data/`:
 - `src/data/events.ts` — the section and its nav link are hidden while `showEvents` is `false` (the events listed are examples). the `events[]` array drives the Events section. Dates are ISO 8601 with the `-05:00` offset; `Events.tsx` splits them into upcoming/past at render time (an event stays upcoming until its `end`, default start + 2h), so finished events never need moving. "Quiero asistir" uses `rsvpUrl` if set, otherwise a prefilled WhatsApp message. Date formatting, the Google Calendar link and the `.ics` data-URL live in `src/lib/calendar.ts` (always `America/Lima`).
 
 Everything else is an inline `const` array at the top of its own component: testimonials in `Testimonials.tsx`, career milestones in `Journey.tsx`, services and the tech-stack marquee in `ExpertiseStack.tsx`, nav links in `Navbar.tsx`. Hero/Statement copy is inline JSX. Edit them there — don't relocate them to `src/data/` unless asked.
+
+### Blog, prerendering and SEO
+
+- **Posts are Markdown files in `content/blog/`**; the filename is the slug. Front matter (Spanish keys: `titulo`, `descripcion`, `fecha`, `categoria`, optional `actualizado`, `whatsapp`, `borrador: si`) is validated by `blog/plugin.ts`, which fails the build when a field is missing. The how-to for the owner is `content/COMO-PUBLICAR.md`. Never rename a published file: it breaks the indexed URL.
+- `blog/plugin.ts` (Vite plugin) exposes `virtual:blog/lista` (metadata only, used by the home) and `virtual:blog/articulos` (full HTML, build/SSR only: importing it from client code would ship every article to the browser). It also serves `/blog` in dev.
+- `src/entry-server.ts` renders every page to HTML plus its `<head>` (canonical, OG, JSON-LD), `sitemap.xml` and `rss.xml`; `scripts/prerender.mjs` writes them. Blog pages (`src/blog/`) ship **no JavaScript**: no hooks or handlers there, and any shared component's CSS must be imported in `src/blog/styles.ts`.
+- The home is prerendered too, so **components must not touch `window`/`document` while rendering**, only in effects. `main.tsx` uses `createRoot` (not hydration), so the prerendered markup never has to match. `useMediaQuery` returns `true` on the server, so the HTML holds the mobile version.
+- Keyword focus: the home targets "páginas web en Arequipa"; each post answers one question and links to related posts. Don't add a second page for the home's keyword. Cite the source of any price or figure.
 
 ### Styling: a CSS-custom-property design system
 
@@ -99,7 +108,7 @@ Every section follows the same GSAP wiring pattern — see `FeaturedWorks.tsx` o
 ## Conventions
 
 - Section components are default exports, one per file under `src/components/`, each importing its own sibling `.css`.
-- The redesign is deliberately icon-light: socials are typographic rows/links (label + `↗`), not logos. `lucide-react` still types `Project.icon` in `src/data/projects.ts`; `react-icons` is installed but currently unused.
+- The redesign is deliberately icon-light: socials are typographic rows/links (label + `↗`), not logos. `lucide-react` still types `Project.icon` in `src/data/projects.ts`; `react-icons` is only used for the WhatsApp logo.
 - The Contact form has no backend: on submit it composes the message (type, name, idea) and opens WhatsApp.
 - `<TerminalHeading command="cat ~/archivo.md" accent="primary|secondary|tertiary" />` is the section eyebrow: a mono uppercase prompt with the `$` in a colored square (lime / blue / red). Check the other sections' `accent` before picking one for a new section.
 - Placeholders still to replace with real assets: `src/assets/profile.svg` (Statement portrait, square) and the SVG screenshots in `src/assets/projects/`.

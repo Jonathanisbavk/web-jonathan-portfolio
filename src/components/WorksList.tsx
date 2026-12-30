@@ -19,7 +19,7 @@ function FeaturedCard({ project: p }: { project: Project }) {
         <p className="wlist__desc">{p.description}</p>
       </div>
       <a className="wlist__shot" href={p.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`Ver la web de ${p.title}`}>
-        <img className="phone" src={p.imageMobile} alt="" width={585} height={1266} loading="lazy" />
+        <img className="phone" src={p.imageMobile} alt={`Página web de ${p.title} en un celular`} width={585} height={1266} loading="lazy" />
         <span className="wlist__open">Ver web ↗</span>
       </a>
       <WhatsAppButton href={similarProjectUrl(p.title)} className="wlist__cta">Quiero una así</WhatsAppButton>

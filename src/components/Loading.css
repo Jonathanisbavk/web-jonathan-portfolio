@@ -91,3 +91,8 @@
     font-size: clamp(2.8rem, 16vw, 6rem);
   }
 }
+
+/* Lo pone index.html antes de pintar si la intro ya se vio en esta visita */
+.sin-intro .intro {
+  display: none;
+}

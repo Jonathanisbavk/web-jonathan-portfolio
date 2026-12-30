@@ -15,7 +15,8 @@ const SAFETY_MS = 5000;
 const SEEN_KEY = 'intro-vista';
 function introSeen() {
   try {
-    return sessionStorage.getItem(SEEN_KEY) === '1';
+    // Con ancla (/#services, desde el blog) se va directo a la sección
+    return location.hash !== '' || sessionStorage.getItem(SEEN_KEY) === '1';
   } catch {
     return false;
   }
@@ -42,7 +43,7 @@ export default function Loading() {
   const rootRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const pusherRef = useRef<HTMLDivElement>(null);
-  const nameRef = useRef<HTMLHeadingElement>(null);
+  const nameRef = useRef<HTMLParagraphElement>(null);
   const countRef = useRef<HTMLSpanElement>(null);
   const [hidden, setHidden] = useState(false);
 
@@ -142,11 +143,11 @@ export default function Loading() {
         <span ref={countRef}>000</span>
       </div>
 
-      <h1 className="intro__name" ref={nameRef}>
+      <p className="intro__name" ref={nameRef}>
         Jonathan
         <br />
         Gutierrez
-      </h1>
+      </p>
 
       <div className="intro__panel" ref={panelRef}>
         <div className="intro__pusher" ref={pusherRef}>

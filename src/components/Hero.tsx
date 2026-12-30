@@ -171,8 +171,8 @@ export default function Hero() {
 
         <div className="hero__pitch hero__reveal">
           <p className="hero__lead">
-            Diseño y programo webs para negocios en Perú: rápidas, hechas para
-            el celular y con tu WhatsApp a un toque.
+            Páginas web para negocios en Arequipa, en todo el Perú y donde
+            estés: rápidas y con tu WhatsApp a un toque.
           </p>
           <div className="hero__ctas">
             <WhatsAppButton size="lg">Cuéntame tu proyecto</WhatsAppButton>
