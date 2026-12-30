@@ -1,69 +1,106 @@
 import { useState, useEffect } from 'react';
+import { socials } from '../data/contact';
+import { showEvents } from '../data/events';
+import WhatsAppButton from './WhatsAppButton';
 import './Navbar.css';
 
 const navLinks = [
-  { label: 'Projects', href: '#projects' },
-  { label: 'Services', href: '#services' },
-  { label: 'About', href: '#about' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Proyectos', href: '#projects' },
+  { label: 'Bodas', href: '#weddings' },
+  { label: 'Servicios', href: '#services' },
+  { label: 'Sobre mí', href: '#intro' },
+  ...(showEvents ? [{ label: 'Eventos', href: '#events' }] : []),
+  { label: 'Contacto', href: '#contact' },
 ];
 
+/**
+ * Barra superior tipo HUD (wenhaoqi): logotipo a la izquierda y enlaces en
+ * mono alineados a las columnas de la rejilla. En móvil, "Menú" abre un
+ * overlay a pantalla completa con los enlaces en grande y las redes.
+ */
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const handleNavClick = (href: string) => {
-    setMobileOpen(false);
-    const el = document.querySelector(href);
-    el?.scrollIntoView({ behavior: 'smooth' });
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open]);
+
+  const go = (href: string) => {
+    setOpen(false);
+    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <nav className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
-      <div className="navbar__inner">
-        <a href="#" className="navbar__logo" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-          <span className="navbar__logo-icon">JG</span>
-          <span className="navbar__logo-text">Jonathan<span className="text-gradient">.</span></span>
+    <header className={`navbar${scrolled ? ' navbar--scrolled' : ''}${open ? ' navbar--open' : ''}`}>
+      <nav className="navbar__inner" aria-label="Principal">
+        <a
+          href="#hero"
+          className="navbar__logo"
+          onClick={(e) => { e.preventDefault(); setOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+        >
+          Jonathan<span>.gq</span>
         </a>
 
-        <ul className={`navbar__links ${mobileOpen ? 'navbar__links--open' : ''}`}>
-          {navLinks.map((link) => (
+        <ul className="navbar__links">
+          {navLinks.map((link, i) => (
             <li key={link.href}>
               <a
                 href={link.href}
                 className="navbar__link"
-                onClick={(e) => { e.preventDefault(); handleNavClick(link.href); }}
+                onClick={(e) => { e.preventDefault(); go(link.href); }}
               >
+                <span className="navbar__link-index" aria-hidden="true">0{i + 1}</span>
                 {link.label}
               </a>
             </li>
           ))}
-          <li className="navbar__cta-wrapper">
-            <a
-              href="#contact"
-              className="navbar__cta"
-              onClick={(e) => { e.preventDefault(); handleNavClick('#contact'); }}
-            >
-              Let's Talk
-            </a>
-          </li>
         </ul>
 
+        <WhatsAppButton size="sm" className="navbar__cta">Escríbeme</WhatsAppButton>
+
         <button
-          className={`navbar__burger ${mobileOpen ? 'navbar__burger--open' : ''}`}
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Toggle navigation"
-          id="nav-toggle"
+          type="button"
+          className="navbar__toggle"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
         >
-          <span /><span /><span />
+          {open ? 'Cerrar' : 'Menú'}
+          <span className="navbar__toggle-bracket" aria-hidden="true">[{open ? '×' : '+'}]</span>
         </button>
+      </nav>
+
+      <div className="navbar__overlay" id="mobile-menu" hidden={!open}>
+        <ul className="navbar__overlay-links">
+          {navLinks.map((link, i) => (
+            <li key={link.href}>
+              <a href={link.href} onClick={(e) => { e.preventDefault(); go(link.href); }}>
+                <span aria-hidden="true">0{i + 1}</span>
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <WhatsAppButton size="lg">Cuéntame tu proyecto</WhatsAppButton>
+        <ul className="navbar__overlay-socials">
+          {socials.map((s) => (
+            <li key={s.label}>
+              <a href={s.href} target="_blank" rel="noopener noreferrer">{s.label} ↗</a>
+            </li>
+          ))}
+        </ul>
       </div>
-    </nav>
+    </header>
   );
 }

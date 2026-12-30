@@ -1,0 +1,55 @@
+.hud {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 900;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  padding: calc(var(--gutter) * 0.6) var(--gutter);
+  font-family: var(--font-mono);
+  font-size: var(--text-label-sm);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff;
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+
+.hud__item--coords {
+  justify-self: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.hud__item--status {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  pointer-events: auto;
+}
+
+.hud__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2bff6a;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hud__dot {
+    animation: hud-pulse 2s ease-in-out infinite;
+  }
+}
+
+@keyframes hud-pulse {
+  50% { opacity: 0.3; }
+}
+
+/* En celular su lugar lo ocupa la barra de WhatsApp (WhatsAppBar) */
+@media (max-width: 768px) {
+  .hud {
+    display: none;
+  }
+}

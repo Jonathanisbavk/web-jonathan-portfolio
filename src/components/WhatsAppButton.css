@@ -1,0 +1,43 @@
+.wa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  min-height: 48px;
+  padding: 0.75em 1.4em;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+  background: var(--color-lime);
+  border-radius: var(--radius-full);
+  transition: transform var(--transition-spring), background-color var(--transition-base);
+}
+
+.wa-btn:hover {
+  transform: translateY(-2px);
+  background: #fff;
+}
+
+.wa-btn:active {
+  transform: scale(0.97);
+}
+
+.wa-btn__icon {
+  flex-shrink: 0;
+  font-size: 1.35em;
+}
+
+.wa-btn--sm {
+  min-height: 40px;
+  padding: 0.5em 1.1em;
+  font-size: 0.875rem;
+}
+
+.wa-btn--lg {
+  min-height: 58px;
+  padding: 0.85em 1.7em;
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+}

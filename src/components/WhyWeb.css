@@ -1,0 +1,111 @@
+.why {
+  background: var(--color-blue);
+  color: #fff;
+}
+
+.why .terminal-heading {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.why__title {
+  max-width: 14ch;
+  margin-bottom: var(--space-12);
+}
+
+.why__labels,
+.why__pair {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: var(--space-8);
+}
+
+.why__labels {
+  padding-bottom: var(--space-3);
+}
+
+.why__list {
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.why__pair {
+  align-items: center;
+  padding: var(--space-6) 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.why__before {
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  color: #ccd2ff;
+}
+
+/* En escritorio la etiqueta va en la cabecera de columna; aquí solo para lectores */
+.why__tag {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.why__after {
+  font-size: clamp(1.3rem, 2.3vw, 2.1rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.why__cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  margin-top: var(--space-10);
+}
+
+.why__cta p {
+  max-width: 32ch;
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+
+@media (max-width: 768px) {
+  .why__title {
+    margin-bottom: var(--space-8);
+  }
+
+  .why__labels {
+    display: none;
+  }
+
+  .why__pair {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+
+  .why__after {
+    padding-top: var(--space-2);
+  }
+
+  .why__tag {
+    position: static;
+    display: block;
+    width: auto;
+    height: auto;
+    margin-bottom: 2px;
+    clip-path: none;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  .why__after .why__tag {
+    color: var(--color-lime);
+  }
+
+  .why__cta .wa-btn {
+    width: 100%;
+  }
+}

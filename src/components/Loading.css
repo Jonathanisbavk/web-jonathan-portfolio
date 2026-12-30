@@ -1,0 +1,93 @@
+/* ── Intro (huyml.co) ──
+   Capa hueso a pantalla completa con el nombre en rojo y un panel negro
+   que la flecha 3D empuja hacia la derecha. */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  overflow: hidden;
+  clip-path: inset(0% 0% 0% 0%);
+}
+
+.intro__meta {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: var(--text-label-lg);
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  z-index: 1;
+}
+
+.intro__meta--tl { top: var(--gutter); left: var(--gutter); }
+.intro__meta--tr { top: var(--gutter); right: var(--gutter); text-align: right; }
+.intro__meta--bl { bottom: var(--gutter); left: var(--gutter); }
+.intro__meta--br {
+  bottom: var(--gutter);
+  right: var(--gutter);
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-weight: 800;
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.intro__name {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  /* Grotesk condensada y gruesa: se lee de un vistazo a cualquier tamaño
+     (la serif fina anterior perdía legibilidad) */
+  font-family: var(--font-display);
+  font-stretch: 78%;
+  font-weight: 800;
+  font-size: clamp(3.4rem, 14vw, 14rem);
+  line-height: 0.88;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--color-red);
+  white-space: nowrap;
+}
+
+/* Panel negro que se empuja. Se queda fuera de la pantalla (xPercent 100)
+   al final; overflow visible para que la flecha asome por su borde. */
+.intro__panel {
+  position: absolute;
+  inset: 0;
+  background: var(--color-ink);
+  z-index: 2;
+  will-change: transform;
+}
+
+/* La flecha vive pegada al borde izquierdo del panel, por fuera, apuntando
+   hacia la derecha: así cada tween del panel la arrastra con él. */
+.intro__pusher {
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: clamp(110px, 14vw, 210px);
+  margin-top: calc(clamp(110px, 14vw, 210px) * -0.4);
+  margin-right: -0.6vw;
+  transform-origin: 85% 50%;
+}
+
+.intro__arrow {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* La punta del SVG mira arriba-izquierda: la giramos para que empuje → */
+  transform: rotate(114deg);
+}
+
+@media (max-width: 768px) {
+  .intro__name {
+    font-size: clamp(2.8rem, 16vw, 6rem);
+  }
+}

@@ -1,0 +1,126 @@
+/* ── Cursor "luminaria" ──
+   Solo activo cuando el componente montó (html.has-custom-cursor):
+   oculta el cursor nativo y lo reemplaza por punto + anillo. */
+
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+
+.cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 250ms ease;
+}
+
+.cursor--visible {
+  opacity: 1;
+}
+
+/* Punto: sigue al mouse sin retardo */
+.cursor__dot {
+  position: fixed;
+  top: -4px;
+  left: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow: 0 0 12px rgba(212, 255, 58, 1);
+  will-change: transform;
+  transition: opacity 200ms ease;
+}
+
+/* Anillo: persigue con inercia (transform via rAF) */
+.cursor__ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  will-change: transform;
+}
+
+.cursor__circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  background: transparent;
+  transition:
+    width 350ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    height 350ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 250ms ease,
+    border-color 250ms ease;
+}
+
+.cursor__label {
+  font-family: var(--font-mono);
+  font-size: var(--text-label-sm);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  white-space: nowrap;
+  opacity: 0;
+  transform: scale(0.7);
+  transition: opacity 200ms ease, transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Estado: sobre enlaces y botones — el anillo crece y se llena */
+.cursor--hover .cursor__circle {
+  width: 56px;
+  height: 56px;
+  background: rgba(212, 255, 58, 0.14);
+  border-color: rgba(212, 255, 58, 0.95);
+}
+
+.cursor--hover .cursor__dot {
+  opacity: 0;
+}
+
+/* Estado: lente etiquetada sobre [data-cursor-label] */
+.cursor--label .cursor__circle {
+  width: 96px;
+  height: 96px;
+  background: rgba(212, 255, 58, 0.95);
+  border-color: rgba(212, 255, 58, 1);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.cursor--label .cursor__label {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.cursor--label .cursor__dot {
+  opacity: 0;
+}
+
+/* Estado: click presionado */
+.cursor--press .cursor__dot {
+  transform-origin: center;
+  box-shadow: 0 0 6px rgba(212, 255, 58, 0.5);
+}
+
+.cursor--press .cursor__circle {
+  width: 30px;
+  height: 30px;
+}
+
+.cursor--press.cursor--hover .cursor__circle,
+.cursor--press.cursor--label .cursor__circle {
+  width: 48px;
+  height: 48px;
+}

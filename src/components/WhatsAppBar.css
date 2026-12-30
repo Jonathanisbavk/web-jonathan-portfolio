@@ -1,0 +1,32 @@
+.wa-bar {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .wa-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 950;
+    display: block;
+    padding: var(--space-6) var(--gutter) calc(var(--space-3) + env(safe-area-inset-bottom));
+    pointer-events: none;
+    transform: translateY(110%);
+    transition: transform var(--transition-slow);
+  }
+
+  .wa-bar--visible {
+    transform: none;
+  }
+
+  .wa-bar__btn {
+    width: 100%;
+    pointer-events: auto;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-bar {
+    transition: none;
+  }
+}

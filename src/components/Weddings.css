@@ -1,0 +1,131 @@
+.weddings {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  overflow: hidden;
+}
+
+.weddings .terminal-heading {
+  color: #5c5d61;
+}
+
+.weddings__header {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--space-8);
+  align-items: end;
+  margin-bottom: var(--space-12);
+}
+
+.weddings__intro p {
+  margin-bottom: var(--space-5);
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
+
+.weddings__cta {
+  color: #fff;
+  background: var(--color-red-deep);
+}
+
+.weddings__cta:hover {
+  background: var(--color-ink);
+}
+
+.weddings__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-12) var(--space-8);
+}
+
+.weddings__item {
+  text-align: center;
+}
+
+.weddings__phones {
+  position: relative;
+  height: clamp(420px, 46vw, 620px);
+  margin-bottom: var(--space-6);
+}
+
+.weddings__phone {
+  position: absolute;
+  top: 3%;
+  height: 92%;
+  width: auto;
+}
+
+.weddings__phone--cover {
+  right: 48%;
+  transform: rotate(-4deg);
+}
+
+.weddings__phone--inside {
+  left: 48%;
+  top: 8%;
+  transform: rotate(5deg);
+}
+
+.weddings__couple {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 5vw, 4.5rem);
+  line-height: 1;
+}
+
+.weddings__couple span {
+  color: var(--color-red-deep);
+}
+
+.weddings__date {
+  margin-top: var(--space-2);
+  font-size: 1rem;
+  color: #55565a;
+}
+
+.weddings__features {
+  display: grid;
+  gap: var(--space-1);
+  margin: var(--space-5) auto;
+}
+
+.weddings__features li {
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.weddings__link {
+  display: inline-block;
+  padding: var(--space-3) 0;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.weddings__link:hover {
+  color: var(--color-red-deep);
+}
+
+@media (max-width: 768px) {
+  .weddings__header {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+    margin-bottom: var(--space-10);
+  }
+
+  .weddings__cta {
+    width: 100%;
+  }
+
+  .weddings__couple {
+    font-size: clamp(1.75rem, 8.8vw, 3.4rem);
+    white-space: nowrap;
+  }
+
+  .weddings__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .weddings__phones {
+    height: min(98vw, 430px);
+  }
+}
